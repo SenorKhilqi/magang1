@@ -1,0 +1,369 @@
+{
+  "info": {
+    "name": "IoT Data Logger API",
+    "description": "Collection untuk testing API IoT Data Logger dengan database schema terbaru",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Sensor Data",
+      "item": [
+        {
+          "name": "POST - Send Single Sensor Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensor_value\": 35.5,\n  \"sensor_type\": \"temperature\",\n  \"device_id\": \"sensor-001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sensor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensor"]
+            },
+            "description": "Send single sensor reading dengan device_id (optional, default: 'default')"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Send Temperature Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensor_value\": 25.3,\n  \"sensor_type\": \"temperature\",\n  \"device_id\": \"esp32-001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sensor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensor"]
+            },
+            "description": "Send temperature reading from sensor"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Send Humidity Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensor_value\": 65.2,\n  \"sensor_type\": \"humidity\",\n  \"device_id\": \"esp32-001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sensor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensor"]
+            },
+            "description": "Send humidity reading from sensor"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Invalid Request (Missing sensor_type)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sensor_value\": 35.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sensor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensor"]
+            },
+            "description": "This should return 400 error - missing sensor_type"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fatigue Monitoring",
+      "item": [
+        {
+          "name": "POST - Trial 1 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 1,\n  \"reaction_ms\": 250\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 1 data. Akan membuat session baru jika belum ada. Mode harus: Light, Sound, atau Random"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 2 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 2,\n  \"reaction_ms\": 280\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 2 - akan join ke session yang sama"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 3 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 3,\n  \"reaction_ms\": 265\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 3"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 4 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 4,\n  \"reaction_ms\": 270\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 4"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 5 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 5,\n  \"reaction_ms\": 290\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 5"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 6 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 6,\n  \"reaction_ms\": 275\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 6"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 7 (Light Mode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 7,\n  \"reaction_ms\": 285\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 7"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Trial 8 (Light Mode - COMPLETE)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 8,\n  \"reaction_ms\": 278\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "Send trial 8 - session akan completed dan fatigue_level dihitung. Avg reaction time = (250+280+265+270+290+275+285+278)/8 = 274ms → 'Low Fatigue'"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Invalid: Trial Out of Range",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"Light\",\n  \"trial_number\": 9,\n  \"reaction_ms\": 250\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "This should return 400 error - trial_number harus 1-8"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Invalid: Wrong Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nik\": \"123456\",\n  \"nama\": \"John Doe\",\n  \"pt\": \"PT ABC Indonesia\",\n  \"mode\": \"InvalidMode\",\n  \"trial_number\": 1,\n  \"reaction_ms\": 250\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/fatigue",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "fatigue"]
+            },
+            "description": "This should return 400 error - mode harus Light, Sound, atau Random"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
